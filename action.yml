@@ -1,5 +1,5 @@
 name: Arabic-aware LLM Eval Gate
-description: Score LLM/RAG predictions against a golden set, compare to a baseline, comment a table on the PR, fail on regressions. Arabic-aware, per-slice, no API keys.
+description: Fail the PR when LLM or RAG quality drops, overall or per dialect. Arabic-aware, PR comment table, no API keys.
 author: Cavendish02
 branding:
   icon: check-circle

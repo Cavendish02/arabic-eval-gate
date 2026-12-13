@@ -3,6 +3,7 @@
 **A GitHub Action that fails the pull request when your LLM or RAG system gets worse, overall or for one dialect, and posts a table on the PR that shows where.**
 
 [![ci](https://github.com/Cavendish02/arabic-eval-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/Cavendish02/arabic-eval-gate/actions/workflows/ci.yml)
+[![Marketplace](https://img.shields.io/badge/Marketplace-arabic--eval--gate-blue?logo=github)](https://github.com/marketplace/actions/arabic-aware-llm-eval-gate)
 
 ![The comment the action posted on Wāha's pull request (real run)](docs/pr-comment.png)
 

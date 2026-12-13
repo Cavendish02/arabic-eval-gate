@@ -4,7 +4,7 @@
 
 [![ci](https://github.com/Cavendish02/arabic-eval-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/Cavendish02/arabic-eval-gate/actions/workflows/ci.yml)
 
-![PR comment posted by the action](docs/pr-comment.png)
+![The comment the action posted on Wāha's pull request (real run)](docs/pr-comment.png)
 
 No API key, no LLM judge, no hosted account, and no dependencies (plain Python stdlib). The check takes about a second.
 
@@ -13,9 +13,11 @@ No API key, no LLM judge, no hosted account, and no dependencies (plain Python s
 | Project | What it gates | Golden set | Metrics | Baseline today |
 | --- | --- | --- | --- | --- |
 | [Wāha](https://github.com/Cavendish02/arabic-merchant-rag): Arabic e-commerce RAG | retrieval | 42 verified questions, 14 per dialect (MSA, Gulf, Egyptian) | recall@5, MRR | recall@5 0.786 (MSA 0.929 · Gulf 0.786 · Egyptian 0.643) |
-| [Raddad](https://github.com/Cavendish02/whatsapp-ai-agent-ar): WhatsApp assistant | intent routing | RADDAD_ROWS | exact label match | RADDAD_BASELINE |
+| [Raddad](https://github.com/Cavendish02/whatsapp-ai-agent-ar): WhatsApp assistant | intent routing | 300 rows: dev 200 + 100 out-of-scope from Amazon MASSIVE (the hidden set is never sent) | exact label match, by category and set | 0.860 overall (dev 0.800 · MASSIVE 0.980 · FAQ 0.739 · booking 0.933) |
 
 Wāha already had a recall@5 ≥ 0.75 floor. Losing **one** Egyptian question (recall 0.643 → 0.571) leaves overall recall at 0.762, so the floor still passes. The gate fails it, naming `dialect=egy`. This was checked by editing one row of Wāha's real predictions and rerunning.
+
+Both baselines are copied from real CI runs. They match each project's own `results.md` (Wāha 0.786 / 0.662; Raddad dev 160/200, MASSIVE 98/100). The weakest slices are visible at a glance: Egyptian retrieval in Wāha, and FAQ routing in Raddad.
 
 ## How it works
 

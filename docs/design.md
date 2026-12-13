@@ -1,4 +1,4 @@
-# arabic-eval-gate: plan
+# arabic-eval-gate: design and plan
 
 A GitHub Action that scores an LLM/RAG system's predictions against a golden set, compares the scores to a committed baseline, posts a table on the PR, and fails the check when quality drops. It normalises Arabic text before comparing and breaks every metric down by slice (dialect, category…).
 
@@ -85,10 +85,8 @@ One comment, found by a hidden marker and edited in place. It has a ✅/❌ head
 | P3 | Repo hygiene: MIT, CI badge, gitleaks with fetch-depth 0, `.env.example` (none needed: noted), topics, tag `v1.0.0` + moving `v1` | CI green on GitHub |
 | P4 | Adoption: Waha (retrieval: recall@5, mrr, by dialect) and Raddad (labels: exact, by category) emit `predictions.jsonl`, commit a baseline, call `Cavendish02/arabic-eval-gate@v1` | both repos' CI is green with the action; the numbers match each repo's existing `results.md` (verified by rerunning) |
 | P5 | Docs: README as a case study (one-liner, badge, screenshot of a real PR comment, results, how it works, engineering highlights, what didn't work, run it, my role, author) | every number in the README comes from a CI run |
-| P6 | Marketplace listing: `branding` in action.yml, unique name, release notes | ready. Publishing needs a public repo plus a click in the release UI, so **ask Mohammed first** |
-| P7 | Two LinkedIn post drafts | in `docs/linkedin-drafts.md`, not published |
+| P6 | Marketplace listing: `branding` in action.yml, unique name, release notes | listed via the release UI once the repo is public |
+| P7 | Two LinkedIn post drafts | drafted outside the repo |
 
 ## 5. Rules
 - Raddad's **hidden** set never goes through the action: its per-row output would show its errors. Only dev and MASSIVE are fed in.
-- The repo stays private until gitleaks, CI, licence and release are all in place. Then ask before making it public.
-- $0: no API keys and no hosted services.

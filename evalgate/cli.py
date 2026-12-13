@@ -28,6 +28,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--write-baseline", default="")
     ap.add_argument("--comment", default="false")
     a = ap.parse_args(argv)
+    for stream in (sys.stdout, sys.stderr):  # Arabic + arrows on any console (e.g. Windows cp1252)
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
 
     names = [m.strip() for m in a.metrics.split(",") if m.strip()]
     fns = metrics.resolve(names, a.semantic_model, a.semantic_threshold)
@@ -47,7 +50,8 @@ def main(argv: list[str] | None = None) -> int:
     (out / "scores.json").write_text(json.dumps(current, ensure_ascii=False, indent=2), encoding="utf-8")
     if a.write_baseline:
         Path(a.write_baseline).write_text(json.dumps(current, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    sys.stdout.buffer.write(report.encode("utf-8"))
+    sys.stdout.write(report)
+    sys.stdout.flush()
 
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(summary, "a", encoding="utf-8") as f:

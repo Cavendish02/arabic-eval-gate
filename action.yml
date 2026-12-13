@@ -1,0 +1,50 @@
+name: Arabic-aware LLM Eval Gate
+description: Score LLM/RAG predictions against a golden set, compare to a baseline, comment a table on the PR, fail on regressions. Arabic-aware, per-slice, no API keys.
+author: Cavendish02
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  predictions: { description: "Path to predictions JSONL (one row per golden item)", required: true }
+  metrics: { description: "Comma list: exact, f1, recall@K, mrr, citation, semantic", default: exact }
+  baseline: { description: "Committed baseline scores JSON. Missing file = report only", default: "" }
+  tolerance: { description: "Max allowed absolute drop of an overall metric", default: "0.02" }
+  slice-tolerance: { description: "Max allowed drop of a metric inside one slice", default: "0.05" }
+  min-slice-size: { description: "Slices with fewer rows are reported but not gated", default: "5" }
+  thresholds: { description: "Absolute floors, e.g. exact>=0.78,recall@5>=0.75", default: "" }
+  normalize: { description: "arabic | basic | none", default: arabic }
+  semantic-model: { description: "sentence-transformers model for the semantic metric", default: "" }
+  semantic-threshold: { description: "Cosine similarity that counts as a match", default: "0.8" }
+  title: { description: "Heading of the report", default: Eval gate }
+  comment: { description: "Post or update one PR comment", default: "true" }
+  write-baseline: { description: "Write the current scores to this path (use on main)", default: "" }
+  github-token: { description: "Token used for the PR comment", default: "${{ github.token }}" }
+outputs:
+  passed: { description: "true or false", value: "${{ steps.gate.outputs.passed }}" }
+  report: { description: "Path to the markdown report", value: "${{ steps.gate.outputs.report }}" }
+  scores: { description: "Path to the scores JSON", value: "${{ steps.gate.outputs.scores }}" }
+runs:
+  using: composite
+  steps:
+    - id: gate
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.github-token }}
+        PYTHONPATH: ${{ github.action_path }}
+        PYTHONUTF8: "1"
+      run: >
+        python3 -m evalgate.cli
+        --predictions "${{ inputs.predictions }}"
+        --metrics "${{ inputs.metrics }}"
+        --baseline "${{ inputs.baseline }}"
+        --tolerance "${{ inputs.tolerance }}"
+        --slice-tolerance "${{ inputs.slice-tolerance }}"
+        --min-slice-size "${{ inputs.min-slice-size }}"
+        --thresholds "${{ inputs.thresholds }}"
+        --normalize "${{ inputs.normalize }}"
+        --semantic-model "${{ inputs.semantic-model }}"
+        --semantic-threshold "${{ inputs.semantic-threshold }}"
+        --title "${{ inputs.title }}"
+        --comment "${{ inputs.comment }}"
+        --write-baseline "${{ inputs.write-baseline }}"
+        --out-dir "${{ runner.temp }}/eval-gate"

@@ -1,0 +1,41 @@
+{
+  "n": 4,
+  "overall": {
+    "n": 4,
+    "exact": 0.75,
+    "f1": 0.75,
+    "recall@1": 0.75,
+    "recall@5": 1.0,
+    "mrr": 0.875,
+    "citation": 0.5
+  },
+  "slices": {
+    "dialect=egy": {
+      "n": 2,
+      "exact": 0.5,
+      "f1": 0.5,
+      "recall@1": 0.5,
+      "recall@5": 1.0,
+      "mrr": 0.75,
+      "citation": 0.0
+    },
+    "dialect=gulf": {
+      "n": 1,
+      "exact": 1.0,
+      "f1": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "citation": 1.0
+    },
+    "dialect=msa": {
+      "n": 1,
+      "exact": 1.0,
+      "f1": 1.0,
+      "recall@1": 1.0,
+      "recall@5": 1.0,
+      "mrr": 1.0,
+      "citation": 1.0
+    }
+  }
+}

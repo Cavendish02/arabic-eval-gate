@@ -1,0 +1,4 @@
+{"id": "q1", "slices": {"dialect": "msa"}, "expected": "15 يومًا", "predicted": "١٥ يوما", "gold_ids": ["returns#1"], "retrieved": ["returns#1", "shipping#2"], "citations": ["returns#1"]}
+{"id": "q2", "slices": {"dialect": "gulf"}, "expected": "التوصيل مجاني فوق 200 ريال", "predicted": "التوصيل مجانيّ فوق ٢٠٠ ريال.", "gold_ids": ["shipping"], "retrieved": ["shipping#3"], "citations": ["shipping#3"]}
+{"id": "q3", "slices": {"dialect": "egy"}, "expected": "نعم", "predicted": "لا", "gold_ids": ["warranty#1"], "retrieved": ["returns#1", "warranty#1"], "citations": ["returns#1"]}
+{"id": "q4", "slices": {"dialect": "egy"}, "expected": ["الدفع عند الاستلام", "كاش"], "predicted": "كاش", "gold_ids": ["payment#2"], "retrieved": ["payment#2"], "citations": []}

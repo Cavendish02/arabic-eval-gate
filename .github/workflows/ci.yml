@@ -1,0 +1,53 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pytest && pytest -q
+  self-test-pass:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        uses: ./
+        with:
+          predictions: examples/predictions.jsonl
+          metrics: exact,f1,recall@1,recall@5,mrr,citation
+          baseline: examples/baseline.json
+          min-slice-size: "1"
+          title: "Self-test (should pass)"
+      - run: test "${{ steps.gate.outputs.passed }}" = "true"
+  self-test-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: gate
+        uses: ./
+        continue-on-error: true
+        with:
+          predictions: examples/regressed.jsonl
+          metrics: exact,f1,recall@1,recall@5,mrr,citation
+          baseline: examples/baseline.json
+          min-slice-size: "1"
+          comment: "false"
+          title: "Self-test (must catch the regression)"
+      - name: The gate must have failed
+        run: test "${{ steps.gate.outputs.passed }}" = "false"
+  gitleaks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
